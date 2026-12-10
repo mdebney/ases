@@ -46,7 +46,7 @@ footer{max-width:1100px;margin:0 auto;padding:10px 20px 40px;display:flex;gap:14
 .plan{margin-top:20px;background:#fbf6f8;border-radius:14px;padding:16px}.opt{font-family:"Segoe UI",Arial,sans-serif;font-weight:400;font-size:.85rem;color:#5B6770}.planhead .opt{color:#F4CDD4}
 .plan select,.plan input[type=number]{font:inherit;font-family:"Segoe UI",Arial,sans-serif;font-weight:400;border:2px solid #d6c3cc;border-radius:10px;padding:8px;background:#fff;color:#1b1b1b}
 .plan .mins{flex-direction:row;align-items:center;gap:10px}.plan .mins input{width:90px}
-.morder{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}.ask{background:#fff;border-radius:10px;padding:10px 14px;border-left:5px solid #AC145A}.ask b{font-family:Rubik,Arial,sans-serif;color:#672146}.ask ul{margin:4px 0 0 20px;padding:0}.ask li{margin-bottom:4px}.chain.compact{grid-template-columns:1fr 1fr}.qcheck{margin-top:12px}
+.morder{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}.ask{background:#fff;border-radius:10px;padding:10px 14px;border-left:5px solid #AC145A}.ask b{font-family:Rubik,Arial,sans-serif;color:#672146}.ask ul{margin:4px 0 0 20px;padding:0}.ask li{margin-bottom:4px}.pq h4{font-family:Rubik,Arial,sans-serif;color:#672146;margin:18px 0 6px;font-size:1rem}.pq>p,.pq li{font-size:1rem}.pq ul,.pqsteps{margin:4px 0 0 22px;padding:0}.pqsteps li,.pq ul li{margin-bottom:8px}.pq summary{font-weight:600}.chain.compact{grid-template-columns:1fr 1fr}.qcheck{margin-top:12px}
 .sb{display:flex;flex-direction:column;gap:12px;margin-top:12px}.sbsec{border:1px solid #e6d3db;border-radius:12px;padding:12px 16px}.sbsec p{margin:0 0 4px;font-size:.95rem}
 .sbmin{font-family:"Segoe UI",Arial,sans-serif;font-size:.85rem;font-weight:600;background:#F4CDD4;color:#672146;border-radius:999px;padding:2px 10px;margin-left:6px}
 .empty{color:#8a939b;font-style:italic}.sbslides{list-style:none;margin:8px 0 0;padding:0;display:flex;flex-direction:column;gap:4px}.sbslides li{background:#fbf6f8;border-radius:8px;padding:6px 10px}.sn{font-weight:700;color:#AC145A;margin-right:6px}
@@ -159,6 +159,33 @@ footer{max-width:860px;padding:20px 24px 50px}
 <li><b>Keep it focused.</b> A few variables, explained and connected well, beat every variable described briefly.</li>
 </ol></div>
 
+
+<details class="think pq" id="pretieq"><summary>Using the PRETIE-Q in Case Study 3: relationships, not differences</summary>
+<p>Most CS3 questions ask about <b>differences</b>: does %APHR<sub>max</sub> differ between pitch sizes or periods? The PRETIE-Q works differently. Each player has <b>one Preference score and one Tolerance score</b>, not one for each pitch or period, so it cannot go into the pitch size × period ANOVA. Instead, you ask about a <b>relationship</b>: do players with higher scores tend to have higher (or lower) values of something else?</p>
+<h4>What the scores mean</h4>
+<p>You do not need to score the questionnaire: each player’s scores are already in the <b>Player data</b> tab, in the <b>PRETIE_Preference</b> and <b>PRETIE_Tolerance</b> columns, on the same row as their other data. <b>Preference</b> is how much someone prefers high-intensity exercise; <b>Tolerance</b> is how well they keep going when exercise becomes uncomfortable. Each score comes from 8 questionnaire items and can range from 8 to 40: higher means more preference for, or tolerance of, intensity.</p>
+<h4>How to use it, step by step</h4>
+<ol class="pqsteps">
+<li><b>Choose one PRETIE-Q score:</b> Preference or Tolerance. Pick the one your literature gives a reason to link to your outcome.</li>
+<li><b>Choose one value per player for your outcome.</b> The other CS3 data have six values per player (2 pitches × 3 periods), so you need to decide which single value to use, and justify it. For example: mean %APHR<sub>max</sub> or RPE across the large-pitch periods, or the change from the small to the large pitch. You can work this out in Excel before you open JASP.</li>
+<li><b>Check normality</b> of both variables. Use Pearson’s correlation if both are normally distributed, and Spearman’s correlation if not (both are in JASP under Regression → Correlation).</li>
+<li><b>Report and interpret</b> the correlation coefficient (r or r<sub>s</sub>) and its P value. The coefficient is also the effect size: about 0.1 is small, 0.3 moderate and 0.5 large. A positive r means both go up together; a negative r means one goes up as the other goes down.</li>
+<li><b>Show it as a scatter plot,</b> one dot per player, in black and white, with the figure title below.</li>
+</ol>
+<h4>Example questions (do not copy)</h4>
+<ul>
+<li>Is Tolerance related to how hard players worked (%APHR<sub>max</sub>) or how hard they felt they worked (RPE) on the large pitch?</li>
+<li>Do players with a higher Preference score show a bigger rise in %APHR<sub>max</sub> from the small to the large pitch?</li>
+</ul>
+<h4>Be careful when you interpret it</h4>
+<ul>
+<li><b>A relationship is not cause.</b> Write “was related to” or “was associated with”, not “caused” or “led to”.</li>
+<li><b>Sample size matters.</b> With 24 players, one unusual player can change r a lot, so look at your scatter plot.</li><li><b>A “no relationship” result is still a result.</b> Explain it with theory, just as you would a difference.</li>
+<li><b>Trait and state are different.</b> PRETIE-Q measures a stable trait; RPE is how one game felt. Use theory to explain why one might relate to the other.</li>
+</ul>
+<p class="small2"><b>How it links disciplines:</b> two players can reach the same %APHR<sub>max</sub> but rate the game differently. The PRETIE-Q may help explain why, which links psychology to physiology.</p>
+</details>
+
 <h3 class="mt">Draft and improve your question</h3>
 <p class="lead">Draft a rough question with your chosen variables, then improve it. These examples show a broad idea becoming a specific question that links disciplines.</p>
 <div class="tabs" role="tablist" data-group="ld"></div>
@@ -215,8 +242,8 @@ footer{max-width:860px;padding:20px 24px 50px}
 <ol class="chain morder">
 <li><b>Participants</b><span>Who took part (n, sex, age, body mass, stature) and how they were grouped. The design often sits here too: within or between participants, and the independent variable(s).</span></li>
 <li><b>Procedures</b><span>How each variable you present was collected: equipment, set-up, protocol and control measures. Photos and diagrams help.</span></li>
-<li><b>Data processing</b><span>How each variable was calculated or prepared, e.g. averaging gas data, calculating joint angles or %HR<sub>max</sub>, transcribing interviews.</span></li>
-<li><b>Data analysis</b><span>Descriptive statistics, normality checks, the test for each comparison and why, effect sizes, significance level. Thematic analysis for interview data.</span></li>
+<li><b>Data processing</b><span>How each variable was calculated or prepared, e.g. averaging gas data, calculating joint angles or %APHR<sub>max</sub>, transcribing interviews.</span></li>
+<li><b>Data analysis</b><span>Descriptive statistics, normality checks, the test for each comparison and why, effect sizes, significance level. Correlation for relationships (e.g. PRETIE-Q). Thematic analysis for interview data.</span></li>
 </ol>
 <div class="mt">
 <div><h3>What we expect</h3>
@@ -238,7 +265,7 @@ footer{max-width:860px;padding:20px 24px 50px}
 <div><h3>What we expect</h3>
 <ul class="qs"><li>Accurate data, clearly presented, in figures or tables.</li><li>Data organised so they show the answer to your research question.</li><li>Descriptive and inferential statistics, accurately reported and interpreted (including effect sizes).</li></ul></div>
 <div><h3>Figure and table conventions</h3>
-<ul class="qs"><li>Mean ± SD bar charts, black and white.</li><li>Positive-only SD error bars.</li><li>Figure titles below the figure; table titles above, with notes under the table.</li><li>One main message per slide: say it in the slide title.</li></ul>
+<ul class="qs"><li>Mean ± SD bar charts, black and white.</li><li>Positive-only SD error bars.</li><li>Figure titles below the figure; table titles above, with notes under the table.</li><li>Relationships (e.g. PRETIE-Q): a scatter plot, one dot per player, with r and P.</li><li>One main message per slide: say it in the slide title.</li></ul>
 <div class="links"><a href="../figure-builder/">Figure Builder →</a></div></div>
 </div>
 <div class="plan">
@@ -375,16 +402,16 @@ const CS = {
  cs3:{name:"CS3 Intermittent sports", title:"The effect of pitch size in intermittent sports",
   design:"Two within-participant factors: pitch size (small 30 × 15 m, large 40 × 20 m) and period (three 4-minute periods) in 3 v 3 Ultimate Frisbee small-sided games.",
   iv:"Pitch size (small vs large) and period (1, 2, 3)",
-  disc:[["Physiology","Mean and peak heart rate (%HR<sub>max</sub>), blood lactate and RPE (Borg 6–20 scale) after each period"],
+  disc:[["Physiology","Mean and peak heart rate, %APHR<sub>max</sub> (percentage of age-predicted maximum heart rate), blood lactate and RPE (Borg 6–20 scale) for each period"],
         ["Biomechanics","Catapult data for each player (e.g. PlayerLoad, accelerations and decelerations)"],
         ["Match analysis","Notational analysis for each team: passes, successful passes, incomplete catches, interceptions and goals"],
-        ["Psychology","PRETIE-Q: each player’s preference for, and tolerance of, exercise intensity"]],
-  meet:"Does a higher physical load go with more technical errors as the periods go on? Do players with a higher tolerance of intensity respond differently to the more demanding pitch?",
-  think:["Did every player play the two pitch sizes in the same order? What might building fatigue across the session do?","Match analysis data are recorded for each team, not each player. How does that change what you can analyse?","%HR<sub>max</sub> uses 220 − age. How accurate is that estimate for your players?","PRETIE-Q measures a stable trait. How could a trait sensibly link to what happened in a 4-minute game?"],
-  stats:"Two factors: two-way repeated-measures ANOVA (pitch size × period) with Bonferroni post hoc tests and partial η²; Friedman test if the data are not normally distributed. Correlation for relationships between variables.",
+        ["Psychology","PRETIE-Q (from the psychology seminar): each player’s Preference for, and Tolerance of, exercise intensity"]],
+  meet:"Does a higher physical load go with more technical errors as the periods go on? How might players’ preference for, and tolerance of, intensity help explain how hard the games felt? (See “Using the PRETIE-Q” below.)",
+  think:["Pitch order was counterbalanced: some teams played the large pitch first, others the small pitch first. Why does that matter, and what might building fatigue across a session still do?","Match analysis data are recorded for each team, not each player. How does that change what you can analyse?","%APHR<sub>max</sub> uses an age-predicted maximum heart rate. How accurate is that estimate for your players?","PRETIE-Q measures a stable trait, with one score per player. How could it sensibly help explain what happened in a 4-minute game?"],
+  stats:"Two factors: two-way repeated-measures ANOVA (pitch size × period) with Bonferroni post hoc tests and partial η²; Friedman test if the data are not normally distributed. PRETIE-Q: Pearson or Spearman correlation, because it asks about a relationship, not a difference.",
   ladder:["Does pitch size affect frisbee?",
-   "Do pitch size and period affect mean %HR<sub>max</sub> during 3 v 3 frisbee small-sided games?",
-   "Does the large pitch increase PlayerLoad and %HR<sub>max</sub>, and does pass success fall across the periods as physical demand builds up?"],
+   "Do pitch size and period affect mean %APHR<sub>max</sub> during 3 v 3 frisbee small-sided games?",
+   "Does the large pitch increase PlayerLoad and %APHR<sub>max</sub>, and does pass success fall across the periods as physical demand builds up?"],
   why:["No outcome, no population, nothing to test.","Specific and answerable, with one discipline. Enough to pass.","Physiology, biomechanics and match analysis, with a reason why one affects the other."],
   side:"“Heart rate was higher on the large pitch. Separately, the number of successful passes fell across the periods.”",
   inter:"“The large pitch raised heart rate and PlayerLoad, and successful passes fell most in the later periods on that pitch. Building fatigue may limit skill execution, so a coach using large pitches for conditioning should expect lower technical quality.”"}
